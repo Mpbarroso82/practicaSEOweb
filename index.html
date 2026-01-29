@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Mejores Ciudades del Mundo</title>
+    <style>
+body{font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+}
+header{
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+        url(imagenes/imageninicio2.jpg);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: antiquewhite;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+}
+          
+nav{ display: flex;
+    background-color: black;
+    color: antiquewhite;
+    justify-content: space-around;
+    font-size: 1.5em;
+  
+}
+ nav a {
+            color: antiquewhite;
+            text-decoration: none;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+main {text-align: center;
+font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif; margin: 0;
+}
+        .ciudades-container {
+            display: flex;
+            gap: 1.5em;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 1em;
+            width: 100%;
+        }
+
+        .ciudad-card {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ciudad-card figure {
+            margin: 0;
+        }
+
+        .ciudad-card .img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 350px;
+        }
+
+        .ciudad-card .img-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .ciudad-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border: 2px solid #ddd;
+            display: block;
+        }
+        .ciudad-card figcaption {
+            margin-top: 0.2em;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+footer{background-color: black;
+    margin-top: 0.4em;
+    display: flex;
+justify-content: space-between;
+align-items: center;
+color: antiquewhite;
+font-size: 10px;
+padding-left: 20px; padding-right: 20px;
+}
+@media (max-width: 768px) {
+            .seccion-info,
+            .seccion-info.invertido {
+                flex-direction: column;
+            }
+
+            .paris-finalcontainer {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+    </head>
+    <body>
+    <header>
+<h1>Las mejores ciudades del mundo</h1>
+    </header>
+    <nav>
+         <p><a href="index.html" target="_blank" rel="noopener noreferrer">Inicio</a></p>
+        <p><a href="tokio2.html" target="_blank" rel="noopener noreferrer">Tokio</a></p>
+        <p><a href="paris.html" target="_blank" rel="noopener noreferrer">París</a></p>
+        <p><a href="budapest.html" target="_blank" rel="noopener noreferrer">Budapest</a></p>
+    </nav>
+<main>
+<div>
+<h2>Top 3 ciudades para visitar</h2>
+<p>Todos sabemos que hay muchas ciudades que nos gustaría visitar. Sin embargo, no hay un colchón económico para aguantar tanto viaje. Por ello, si hay que escoger, estas ciudades serían las 3 elegidas a las que hay que ir una vez en la vida:<strong>Tokio, París y Budapest.</strong></p>
+</div>
+ <div class="ciudades-container">
+            <div class="ciudad-card">
+                <figure>
+                    <div class="img-wrapper">
+                        <img src="imagenes/imagentokio.jpg" alt="panorámica de Tokio">
+                    </div>
+                    <figcaption>Tokio</figcaption>
+                </figure>
+            </div>
+            <div class="ciudad-card">
+                <figure>
+                    <div class="img-wrapper">
+                        <img src="imagenes/inicioparis2.jpg" alt="panorámica de París">
+                    </div>
+                    <figcaption>París</figcaption>
+                </figure>
+            </div>
+            <div class="ciudad-card">
+                <figure>
+                    <div class="img-wrapper">
+                        <img src="imagenes/budapestinicio.jpg" alt="panorámica de Budapest">
+                    </div>
+                    <figcaption>Budapest</figcaption>
+                </figure>
+            </div>
+        </div>
+    </main>
+<footer>
+    <p>Miguel Pérez Barroso</p>
+    <p>2026</p>
+</footer>
+    </body>
+    </html>

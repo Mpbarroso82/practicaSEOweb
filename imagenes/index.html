@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciudades del Mundo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0a0e27;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(45deg, #0a0e27, #1a1f3a);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 5em;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #00d4ff, #ff00ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5)); }
+            to { filter: drop-shadow(0 0 40px rgba(255, 0, 234, 0.8)); }
+        }
+
+        .tagline {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        .explore-btn {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            background: linear-gradient(45deg, #00d4ff, #ff00ea);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .explore-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .cities-section {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #0a0e27, #1e1e3f);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 60px;
+            color: #00d4ff;
+        }
+
+        .cities-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .city-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .city-item:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4);
+            border-color: #00d4ff;
+        }
+
+        .city-header {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6em;
+            position: relative;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(255, 0, 234, 0.2));
+        }
+
+        .city-body {
+            padding: 30px;
+        }
+
+        .city-title {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            color: #00d4ff;
+        }
+
+        .city-location {
+            font-size: 1.2em;
+            color: #ff00ea;
+            margin-bottom: 20px;
+        }
+
+        .city-desc {
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 25px;
+        }
+
+        .city-info {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .info-box {
+            text-align: center;
+            flex: 1;
+        }
+
+        .info-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #00d4ff;
+            display: block;
+        }
+
+        .info-label {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .scroll-indicator::before {
+            content: '⬇';
+            font-size: 2em;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🌍 Ciudades del Mundo</h1>
+            <p class="tagline">Explora las metrópolis más impresionantes del planeta</p>
+            <button class="explore-btn" onclick="document.querySelector('.cities-section').scrollIntoView({behavior: 'smooth'})">
+                Comenzar Exploración
+            </button>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <section class="cities-section">
+        <h2 class="section-title">Destinos Destacados</h2>
+        <div class="cities-container">
+            <div class="city-item">
+                <div class="city-header">🗼</div>
+                <div class="city-body">
+                    <h3 class="city-title">Tokyo</h3>
+                    <p class="city-location">📍 Japón</p>
+                    <p class="city-desc">Metrópoli futurista donde la tradición milenaria se fusiona con la innovación tecnológica más avanzada del mundo.</p>
+                    <div class="city-info">
+                        <div class="info-box">
+                            <span class="info-value">37M</span>
+                            <span class="info-label">Población</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="info-value">2,194km²</span>
+                            <span class="info-label">Área</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="city-item">
+                <div class="city-header">🗼</div>
+                <div class="city-body">
+                    <h3 class="city-title">París</h3>
+                    <p class="city-location">📍 Francia</p>
+                    <p class="city-desc">Capital del arte, la moda y el romance. Sus monumentos icónicos y museos de clase mundial la hacen única.</p>
+                    <div class="city-info">
+                        <div class="info-box">
+                            <span class="info-value">11M</span>
+                            <span class="info-label">Población</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="info-value">105km²</span>
+                            <span class="info-label">Área</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="city-item">
+                <div class="city-header">🗽</div>
+                <div class="city-body">
+                    <h3 class="city-title">Nueva York</h3>
+                    <p class="city-location">📍 Estados Unidos</p>
+                    <p class="city-desc">La ciudad que nunca duerme. Centro financiero mundial y cuna de la cultura urbana contemporánea.</p>
+                    <div class="city-info">
+                        <div class="info-box">
+                            <span class="info-value">19M</span>
+                            <span class="info-label">Población</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="info-value">783km²</span>
+                            <span class="info-label">Área</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="city-item">
+                <div class="city-header">🎡</div>
+                <div class="city-body">
+                    <h3 class="city-title">Londres</h3>
+                    <p class="city-location">📍 Reino Unido</p>
+                    <p class="city-desc">Historia viva con arquitectura monumental. Combina elegancia británica con diversidad multicultural vibrante.</p>
+                    <div class="city-info">
+                        <div class="info-box">
+                            <span class="info-value">9M</span>
+                            <span class="info-label">Población</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="info-value">1,572km²</span>
+                            <span class="info-label">Área</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="city-item">
+                <div class="city-header">🏙️</div>
+                <div class="city-body">
+                    <h3 class="city-title">Dubái</h3>
+                    <p class="city-location">📍 Emiratos Árabes</p>
+                    <p class="city-desc">Oasis ultramoderno del desierto. Hogar de los proyectos arquitectónicos más ambiciosos del siglo XXI.</p>
+                    <div class="city-info">
+                        <div class="info-box">
+                            <span class="info-value">3.5M</span>
+                            <span class="info-label">Población</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="info-value">4,114km²</span>
+                            <span class="info-label">Área</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="city-item">
+                <div class="city-header">🏖️</div>
+                <div class="city-body">
+                    <h3 class="city-title">Sídney</h3>
+                    <p class="city-location">📍 Australia</p>
+                    <p class="city-desc">Paraíso costero con vida urbana sofisticada. Famosa por su ópera icónica y estilo de vida relajado.</p>
+                    <div class="city-info">
+                        <div class="info-box">
+                            <span class="info-value">5.3M</span>
+                            <span class="info-label">Población</span>
+                        </div>
+                        <div class="info-box">
+                            <span class="info-value">12,368km²</span>
+                            <span class="info-label">Área</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

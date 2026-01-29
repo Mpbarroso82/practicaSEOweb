@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>París-Las Mejores Ciudades del Mundo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333;
+        }
+
+        header {
+            background-image:  linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+            url(imagenes/inicioparis2.jpg);
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            width: 100%;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: antiquewhite;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        h1 {
+            font-size: 3em;
+        }
+
+        nav {
+            display: flex;
+            background-color: black;
+            color: antiquewhite;
+            justify-content: space-around;
+            padding: 1em 0;
+            font-size: 1.5em;
+            
+        }
+
+
+        nav a {
+            color: antiquewhite;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2em;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 3em;
+        }
+
+        .intro h2 {
+            font-size: 2.5em;
+            margin-bottom: 0.75em;
+            margin-top: 0.25em;
+        }
+
+        .intro p {
+            font-size: 1.2em;
+            line-height: 1.8;
+        }
+
+        .seccion-info {
+            display: flex;
+            align-items: center;
+            margin: 3em 0;
+            min-height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .seccion-imagen {
+            flex: 1;
+            background-size: cover;
+            background-position: center;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .seccion-imagen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .seccion-texto {
+            flex: 1;
+            padding: 3em;
+            background-color: #f9f9f9;
+        }
+
+        .seccion-texto h2 {
+            margin-top: 0;
+            font-size: 2em;
+            margin-bottom: 1em;
+            color: #222;
+        }
+
+        .seccion-texto p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .seccion-info.invertido {
+            flex-direction: row-reverse;
+        }
+
+        .galeria-titulo {
+            text-align: center;
+            font-size: 2.5em;
+            margin: 3em 0 1.5em 0;
+        }
+
+        .paris-finalcontainer {
+            display: flex;
+            gap: 1.5em;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 2em;
+            width: 100%;
+        }
+
+        .paris-finalcard {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .paris-finalcard figure {
+            margin: 0;
+            position: relative;
+        }
+
+        .paris-finalcard figure::after {
+            content: '';
+            position:absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: calc(100% - 2.5em);
+            background-color: rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        .paris-finalcard img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border: 3px solid #333;
+            display: block;
+        }
+
+        .paris-finalcard figcaption {
+            margin-top: 0.5em;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        footer {
+            background-color: black;
+            margin-top: 3em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: antiquewhite;
+            padding: 2em;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 1em;
+        }
+
+        @media (max-width: 768px) {
+            .seccion-info,
+            .seccion-info.invertido {
+                flex-direction: column;
+            }
+
+            .paris-finalcontainer {
+                flex-direction: column;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>París</h1>
+    </header>
+
+    <nav>
+        <p><a href="index.html" target="_blank" rel="noopener noreferrer">Inicio</a></p>
+        <p><a href="tokio2.html" target="_blank" rel="noopener noreferrer">Tokio</a></p>
+        <p><a href="paris.html" target="_blank" rel="noopener noreferrer">París</a></p>
+        <p><a href="budapest.html" target="_blank" rel="noopener noreferrer">Budapest</a></p>
+    </nav>
+
+    <main>
+        <div class="intro">
+            <h2>París: La ciudad del amor</h2>
+            <p>París es la capital de Francia y una de las ciudades más influyentes y visitadas del mundo. Conocida como la ciudad del amor y de la luz, destaca por su elegancia, su historia y su enorme riqueza cultural. París combina monumentos históricos, barrios con encanto y una intensa vida artística. Además, es un referente mundial en moda, arte, gastronomía y estilo de vida, ofreciendo experiencias únicas en cada uno de sus distritos.</p>
+        </div>
+
+        <div class="seccion-info">
+            <div class="seccion-imagen" style="background-image: url('imagenes/historiaparis.jpg');"></div>
+            <div class="seccion-texto">
+                <h2>Historia</h2>
+                <p>París tiene sus orígenes en la antigüedad, cuando la tribu celta de los parisii se asentó a orillas del río Sena. Con el paso de los siglos, la ciudad se convirtió en un importante centro político, cultural y económico de Europa. Durante la Edad Media y la época moderna, París fue escenario de acontecimientos clave como la Revolución Francesa. A lo largo del siglo XIX, la ciudad fue transformada urbanísticamente, dando lugar a la imagen elegante y monumental que conserva hoy en día.</p>
+            </div>
+        </div>
+
+        <div class="seccion-info invertido">
+            <div class="seccion-imagen" style="background-image: url('imagenes/monumentosparis.jpg');"></div>
+            <div class="seccion-texto">
+                <h2>Monumentos</h2>
+                <p>París alberga algunos de los monumentos más emblemáticos del mundo. La Torre Eiffel es su símbolo más reconocible y ofrece vistas espectaculares de la ciudad. La Catedral de Notre Dame destaca por su arquitectura gótica, mientras que el Museo del Louvre alberga una de las colecciones de arte más importantes del planeta. Otros lugares destacados son el Arco del Triunfo, la Basílica del Sagrado Corazón y los Campos Elíseos, que reflejan la grandeza histórica y cultural de la ciudad.</p>
+            </div>
+        </div>
+
+        <div class="seccion-info">
+            <div class="seccion-imagen" style="background-image: url('imagenes/parisgeografia.jpg');"></div>
+            <div class="seccion-texto">
+                <h2>Geografía</h2>
+                <p>París se sitúa en el norte de Francia, en la región de Isla de Francia, y está atravesada por el río Sena, que divide la ciudad en dos orillas. Su terreno es mayoritariamente llano, lo que ha facilitado su expansión urbana. La ciudad está organizada en distritos conocidos como “arrondissements”, cada uno con su propia identidad. Su ubicación estratégica ha contribuido históricamente a su desarrollo como centro político y cultural del país.</p>
+            </div>
+        </div>
+
+        <div class="seccion-info invertido">
+            <div class="seccion-imagen" style="background-image: url(imagenes/climaparis.jpg);"></div>
+            <div class="seccion-texto">
+                <h2>Clima</h2>
+                <p>El clima de París es de tipo oceánico, con inviernos suaves y veranos templados. Las temperaturas rara vez son extremas, aunque los inviernos pueden ser fríos y los veranos moderadamente calurosos. Las lluvias están repartidas a lo largo del año, siendo la primavera y el otoño estaciones especialmente agradables para visitar la ciudad. Estos periodos destacan por sus temperaturas suaves y por el encanto que adquieren las calles y parques parisinos.</p>
+            </div>
+            </div>
+        <div class="seccion-info">
+            <div class="seccion-imagen" style="background-image: url(imagenes/gastronomiaparis.jpg);"></div>
+            <div class="seccion-texto">
+                <h2>Gastronomía</h2>
+                <p>La gastronomía de París es reconocida mundialmente por su calidad y variedad. La ciudad ofrece desde platos tradicionales como el croissant, el baguette, el queso y los escargots, hasta elaboraciones más sofisticadas de la alta cocina francesa. París cuenta con una enorme oferta de restaurantes, cafés y pastelerías, donde la tradición culinaria convive con propuestas modernas. Esta riqueza gastronómica convierte a la ciudad en un destino imprescindible para los amantes de la buena comida.</p>
+            </div>
+        </div>
+
+        </div>
+
+        <h2 class="galeria-titulo">Otros sitios de interés</h2>
+        
+        <div class="paris-finalcontainer">
+            <div class="paris-finalcard">
+                <figure>
+                    <img src="imagenes/calledenoyez.jpg" alt="sitio interés parís calle Dénoyez">
+                    <figcaption>Calle Dénoyez</figcaption>
+                </figure>
+            </div>
+            <div class="paris-finalcard">
+                <figure>
+                    <img src="imagenes/montmartre.jpg" alt="sitio interés parís Montmartre">
+                    <figcaption>Montmartre</figcaption>
+                </figure>
+            </div>
+            <div class="paris-finalcard">
+                <figure>
+                    <img src="imagenes/catacumbasparis.jpg" alt="sitio interés parís catacumbas París">
+                    <figcaption>Catacumbas de París</figcaption>
+                </figure>
+            </div>
+            <div class="paris-finalcard">
+                <figure>
+                    <img src="imagenes/observatorioparis.jpg" alt="sitio interés parís Observatorio panorámico Torre Montparnasse">
+                    <figcaption> Montparnasse</figcaption>
+                </figure>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Miguel Pérez Barroso</p>
+        <p>2026</p>
+    </footer>
+</body>
+</html>
